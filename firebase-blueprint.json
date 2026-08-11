@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "CmsSetting": {
+      "title": "CMS Setting",
+      "description": "Stores dynamic CMS configuration and collections state for Shashemene Tourism Bureau",
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "description": "JSON array of collection data items"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of last modification"
+        }
+      }
+    },
+    "Enquiry": {
+      "title": "Visitor Enquiry",
+      "description": "Enquiries and booking messages submitted by tourists",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "replied"]
+        }
+      },
+      "required": ["name", "email", "subject", "message"]
+    }
+  },
+  "firestore": {
+    "/cms_settings/{docId}": {
+      "schema": "CmsSetting",
+      "description": "Public CMS settings and structured collections"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": "Enquiry",
+      "description": "Visitor contact and booking enquiries"
+    }
+  }
+}

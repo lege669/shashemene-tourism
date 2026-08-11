@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // CMS Settings and public tourism data collections
+    match /cms_settings/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Visitor enquiries & booking requests
+    match /enquiries/{document=**} {
+      allow read, write: if true;
+    }
+
+    // Default catch-all rule
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
